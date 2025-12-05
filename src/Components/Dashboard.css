@@ -1,0 +1,42 @@
+.row {
+}
+
+.fabs {
+    top: 20;
+    right: 20;
+    position: 'fixed';
+}
+
+.dashboard {
+    width: 3000px;
+}
+
+.drawerContainer {
+    border: 1px solid #b2b2b2;
+    border-radius: 5px;
+    position: "relative";
+    margin-top: 12px;
+    margin-left: 15px;
+    width: 600px;
+}
+
+.headerTitle {
+    align-items: center;
+    gap: 0.25em;
+    width: fit-content;
+    height: 2em;
+    margin: -0.65em 1.5em 0em 1.0em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.75em;
+    background-color: white;
+}
+
+.light {
+    background-color: #eeeeee;
+    color: black;
+  }
+.dark {
+    background-color: #222222;
+    color: #eee;
+  }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+    body {
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<body>
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-tile@1"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
+    <script>
+
+      const lightUrl = "https://api.mapbox.com/styles/v1/gruchall/clce0jz7y001c16l7n1jyr4lz/tiles/{z}/{x}/{y}?access_token={MAPBOX_ACCESS_TOKEN}"
+
+        const k = 379042.475421404;
+        const tx = 168829.99898231548;
+        const ty = 24056.135216042658;
+        const tau = 2 * Math.PI;
+
+        var projection = d3.geoMercator()
+            .scale(k / tau)
+            .translate([tx, ty]);
+
+        var width = window.innerWidth,
+            height = window.innerHeight;
+
+        var svg = d3.select("body").append("svg")
+            .attr("width", width)
+            .attr("height", height);
+
+        let baseimage = svg.append('g')
+            .attr("pointer-events", "none")
+            .selectAll("image");
+
+        var zoom = d3.zoom()
+            .extent([[0, 0], [width, height]])
+            .on('zoom', function (event) {
+                console.log(event.transform);
+                console.log(projection.scale() * event.transform.k)
+                const tiles = d3.tile()
+                    .size([width, height])
+                    .scale(event.transform.k)
+                    .translate([event.transform.x, event.transform.y])();
+
+                baseimage = baseimage.data(tiles, d => d).join("image")
+                    .attr("xlink:href", d => url(lightUrl, d, 256))
+                    .attr("x", ([x]) => (x + tiles.translate[0]) * tiles.scale)
+                    .attr("y", ([, y]) => (y + tiles.translate[1]) * tiles.scale)
+                    .attr("width", tiles.scale)
+                    .attr("height", tiles.scale);
+            });
+
+        svg
+            .call(zoom)
+            .call(zoom.transform, d3.zoomIdentity
+                .translate(tx, ty)
+                .scale(k));
+
+        function url(template, d, tileSize) {
+            return template
+                .replace("{scale}", "")
+                .replace("{x}", d[0])
+                .replace("{y}", d[1])
+                .replace("{z}", d[2]);
+        }
+
+    </script>
+</body>
+
+</html>

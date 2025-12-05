@@ -1,0 +1,18 @@
+.trajectory { 
+    border-style: solid;
+    border-width: 1px;
+    display:inline-block;
+    font-size: 0.5em;
+    text-align: center;
+    vertical-align: middle;
+    padding: 1px;
+}
+
+.diagonal { 
+    display:inline-block;
+    font-size: 1em;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    padding: 1px;
+}
